@@ -1,0 +1,73 @@
+dataset,model,support,source_rank,pairs,queries,crossings,pct
+wands,minilm,all,16-25,976,194,683,69.9795081967
+wands,minilm,all,1-15 or 26-40,3049,268,1261,41.3578222368
+wands,minilm,all,41+,17274,257,711,4.11601250434
+wands,minilm,fit,16-25,68,37,47,69.1176470588
+wands,minilm,fit,1-15 or 26-40,245,68,43,17.5510204082
+wands,minilm,fit,41+,612,99,6,0.980392156863
+wands,minilm,adjacent,16-25,56,35,35,62.5
+wands,minilm,adjacent,1-15 or 26-40,202,68,13,6.43564356436
+wands,minilm,adjacent,41+,454,98,0,0
+wands,bge_base,all,16-25,1075,193,708,65.8604651163
+wands,bge_base,all,1-15 or 26-40,3497,280,875,25.0214469545
+wands,bge_base,all,41+,16727,251,232,1.38697913553
+wands,bge_base,fit,16-25,468,116,294,62.8205128205
+wands,bge_base,fit,1-15 or 26-40,1446,170,227,15.6984785615
+wands,bge_base,fit,41+,4883,211,48,0.983002252713
+wands,bge_base,adjacent,16-25,98,54,48,48.9795918367
+wands,bge_base,adjacent,1-15 or 26-40,345,93,10,2.89855072464
+wands,bge_base,adjacent,41+,876,115,0,0
+wands,gte_modernbert,all,16-25,1060,195,800,75.4716981132
+wands,gte_modernbert,all,1-15 or 26-40,3370,285,1104,32.7596439169
+wands,gte_modernbert,all,41+,16869,252,441,2.61426284901
+wands,gte_modernbert,fit,16-25,1060,195,800,75.4716981132
+wands,gte_modernbert,fit,1-15 or 26-40,3370,285,1104,32.7596439169
+wands,gte_modernbert,fit,41+,16869,252,441,2.61426284901
+wands,embeddinggemma2,all,16-25,1242,203,841,67.7133655395
+wands,embeddinggemma2,all,1-15 or 26-40,3947,287,843,21.3579934127
+wands,embeddinggemma2,all,41+,16110,236,205,1.27250155183
+wands,embeddinggemma2,fit,16-25,1242,203,841,67.7133655395
+wands,embeddinggemma2,fit,1-15 or 26-40,3947,287,843,21.3579934127
+wands,embeddinggemma2,fit,41+,16110,236,205,1.27250155183
+wands,harrier06b,all,16-25,1185,197,702,59.2405063291
+wands,harrier06b,all,1-15 or 26-40,3749,285,549,14.6439050413
+wands,harrier06b,all,41+,16365,241,35,0.2138710663
+wands,harrier06b,fit,16-25,1185,197,702,59.2405063291
+wands,harrier06b,fit,1-15 or 26-40,3749,285,549,14.6439050413
+wands,harrier06b,fit,41+,16365,241,35,0.2138710663
+esci,minilm,all,16-25,552,242,108,19.5652173913
+esci,minilm,all,1-15 or 26-40,2889,457,30,1.03842159917
+esci,minilm,all,41+,993,258,0,0
+esci,minilm,fit,16-25,290,162,71,24.4827586207
+esci,minilm,fit,1-15 or 26-40,1704,414,22,1.29107981221
+esci,minilm,fit,41+,584,211,0,0
+esci,minilm,adjacent,16-25,66,43,16,24.2424242424
+esci,minilm,adjacent,1-15 or 26-40,431,113,5,1.16009280742
+esci,minilm,adjacent,41+,144,54,0,0
+esci,bge_base,all,16-25,592,237,102,17.2297297297
+esci,bge_base,all,1-15 or 26-40,3083,475,38,1.23256568278
+esci,bge_base,all,41+,759,202,0,0
+esci,bge_base,fit,16-25,459,212,86,18.7363834423
+esci,bge_base,fit,1-15 or 26-40,2492,460,31,1.24398073836
+esci,bge_base,fit,41+,636,190,0,0
+esci,bge_base,adjacent,16-25,102,50,10,9.80392156863
+esci,bge_base,adjacent,1-15 or 26-40,545,121,4,0.733944954128
+esci,bge_base,adjacent,41+,122,43,0,0
+esci,gte_modernbert,all,16-25,555,237,206,37.1171171171
+esci,gte_modernbert,all,1-15 or 26-40,3062,472,88,2.87393860222
+esci,gte_modernbert,all,41+,817,214,2,0.244798041616
+esci,gte_modernbert,fit,16-25,555,237,206,37.1171171171
+esci,gte_modernbert,fit,1-15 or 26-40,3062,472,88,2.87393860222
+esci,gte_modernbert,fit,41+,817,214,2,0.244798041616
+esci,embeddinggemma2,all,16-25,535,217,92,17.1962616822
+esci,embeddinggemma2,all,1-15 or 26-40,3420,478,13,0.380116959064
+esci,embeddinggemma2,all,41+,479,133,0,0
+esci,embeddinggemma2,fit,16-25,535,217,92,17.1962616822
+esci,embeddinggemma2,fit,1-15 or 26-40,3420,478,13,0.380116959064
+esci,embeddinggemma2,fit,41+,479,133,0,0
+esci,harrier06b,all,16-25,542,210,107,19.741697417
+esci,harrier06b,all,1-15 or 26-40,3340,479,14,0.419161676647
+esci,harrier06b,all,41+,552,158,0,0
+esci,harrier06b,fit,16-25,542,210,107,19.741697417
+esci,harrier06b,fit,1-15 or 26-40,3340,479,14,0.419161676647
+esci,harrier06b,fit,41+,552,158,0,0

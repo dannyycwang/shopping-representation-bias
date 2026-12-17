@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{2pt}
+\caption{Adjacent swaps with complete inputs and fixed competitors. Cells give targets crossing Top-20 at least once over sampled pairs in each source-rank band.}
+\label{tab:distance}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Dataset & Encoder & Ranks 16--25 & Ranks 1--15 or 26--40 & Ranks $\geq41$ \\
+\midrule
+WANDS & MiniLM & 35/56 (62.5\%) & 13/202 (6.4\%) & 0/454 (0.0\%) \\
+ & BGE & 48/98 (49.0\%) & 10/345 (2.9\%) & 0/876 (0.0\%) \\
+\midrule
+ESCI & MiniLM & 16/66 (24.2\%) & 5/431 (1.2\%) & 0/144 (0.0\%) \\
+ & BGE & 10/102 (9.8\%) & 4/545 (0.7\%) & 0/122 (0.0\%) \\
+\bottomrule
+\end{tabular*}
+\end{table*}

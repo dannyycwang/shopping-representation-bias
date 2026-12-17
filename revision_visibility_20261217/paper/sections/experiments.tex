@@ -1,0 +1,25 @@
+\section{Experimental Settings}\label{sec:experimental_design}
+\subsection{Data and Evaluation Populations}\label{sec:design_data}
+
+WANDS~\cite{wands} contains 42,994 products. Sorting queries by the SHA-256 hash of \texttt{phase3-dev:<query\_id>} reserves 96 of 480 for development. Of the remaining 384, 308 have at least one Exact judgment, yielding 21,299 highest-grade pairs. We remove conflicting query--product judgments and deduplicate the rest. The ESCI~\cite{reddy2022shopping} pool comprises the 10,076 products judged for 500 deterministically sampled US queries in the \texttt{small\_version} test split. Of these, 499 have at least one E judgment, yielding 4,434 highest-grade pairs. These are fixed, incomplete judgment sets.
+
+WANDS entries are pipe-separated product features. ESCI has up to three entries per record, drawn from nonempty brand, color and bullet-point fields. Titles and descriptions stay in place. We keep duplicate attribute entries. The fully-fitting analysis restricts the evaluated targets and drops queries with no eligible target. The indexed catalog stays intact.
+
+\subsection{Encoders and Schedules}\label{sec:design_encoders}
+All five encoders are frozen. MiniLM~\cite{wang2020minilm} uses masked mean pooling with a 256-token limit. BGE~\cite{xiao2024c} and GTE~\cite{warner2025smarter,zhang2024mgte} use CLS pooling with limits of 512 and 8,192. These three use no query prefix. EmbeddingGemma~2~\cite{embeddinggemma2modelcard} and Harrier~0.6B~\cite{harrier06bmodelcard} use their native preprocessing and full-dimensional projected mean and last-token pooling, respectively, with limits of 8,192 and 32,768. We rank by exact FP32 dot products of unit vectors, breaking ties by ascending catalog index. Appendix~\ref{app:control_construction} provides checkpoint and audit details.
+
+The primary family comprises source order ($C_0$), reversal ($C_1$) and five product-specific shuffles ($C_{2\mathrm{s}1}$ through $C_{2\mathrm{s}5}$). MiniLM and BGE also have separate adjacent-swap and expanded-family evaluations (Appendix~\ref{app:rq1}).
+
+
+\subsection{Controls and Fixed Reranking}\label{sec:design_controls}
+\input{sections/control_definitions}
+
+All five encoders use three fixed rules for dense retrieval. They sort whole entries in ascending or descending lexical order or put type and style entries first. We also test MiniLM and BGE with symmetric pooling, fixed views and lexical controls (Table~\ref{tab:design_controls}). Raw hybrid combines each dense ranking with one fixed BM25 ranking via equal-weight reciprocal rank fusion over the entire catalog~\cite{cormack2009reciprocal}. Canonical hybrid replaces the dense branch with a fixed rule. We compare all controls on common supports.
+
+For the two-stage analysis we join saved BGE candidates to fixed MiniLM cross-encoder scores by query and product ID. We compare $C_0$ with $C_1$ at depth 100, then separately compare source order with an appearance-first rule at depths 50, 100, 200 and 500. We selected the latter rule on WANDS development queries. Each side contributes its own Top-20 after reranking. Appendix~\ref{app:replay} details the fixed text, ties and missing scores.
+
+\subsection{Metrics and Statistical Protocol}\label{sec:design_protocol}
+
+We report query-macro Recall, VI and inclusion states at $K\in\{20,100\}$. Standard nDCG gives unjudged products zero gain. Condensed nDCG first removes them. Gains are 3/1/0 for WANDS Exact/Partial/Irrelevant and 1/0.1/0.01/0 for ESCI E/S/C/I~\cite{jarvelin2002cumulated}. Raw effectiveness averages all seven schedules. Replacement rates count queries. We explicitly identify pooled pair counts and percentages.
+
+Unless indicated, we use 10,000 paired query-bootstrap draws and unadjusted 95\% percentile intervals (Appendix~\ref{app:control_randomness}). Intervals reflect query variation conditional on the catalogs, execution settings and ordering families. An interval containing zero leaves the direction unresolved. The three canonical rules were fixed before held-out evaluation. The stratification, rank bands and two-stage identity analyses are post hoc. They use saved outputs without new model inference.

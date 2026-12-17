@@ -1,0 +1,18 @@
+# Local author audit and per-query records
+/output/Author-audit.zip
+/audit/*.parquet
+/audit/two_stage_queries.csv
+/audit/traced_examples.csv
+/audit/wands_bge_reversal.csv
+/核對說明.md
+/check.py
+
+# TeX build products. A named PDF is tracked under output/pdf/.
+/paper/main.pdf
+/paper/main.aux
+/paper/main.blg
+/paper/main.out
+/paper/main.log
+/paper/main.fls
+/paper/main.fdb_latexmk
+/work/

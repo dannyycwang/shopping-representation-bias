@@ -1,0 +1,19 @@
+\section{Introduction}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.94\columnwidth]{figures/rq2_five_models.png}
+\caption{How often does Recall hide a replacement? Bars give the share of all eligible queries gaining and losing the same positive number of highest-grade products at Top-20 under catalog-wide attribute reversal.}
+\label{fig:rq2_membership}
+\Description{Across five encoders the share ranges from 18.5 to 25.6 percent on WANDS and from 2.4 to 4.2 percent on ESCI.}
+\end{figure}
+
+For the query \emph{parakeet toy}, BGE retrieves two of the seven products labeled Exact in WANDS. Reverse the order of the attributes in each catalog record and it still retrieves two. Yet one of those two products is different. A reranker receiving just the first 20 candidates can no longer select product 30324. It can now select product 188. Both evaluations report Recall@20 of $2/7$.
+
+\emph{When does the same Recall for the same query conceal a change in the relevant products available to the next stage?} Figure~\ref{fig:rq2_membership} shows why this question matters even before averaging across queries. With BGE, 73 of 308 eligible WANDS queries exchange at least one Exact product under reversal while keeping Recall@20 fixed. This happens much less often on ESCI. One clue lies in how many products carry the highest grade. If a shortlist already covers all of them, an exchange at unchanged Recall is impossible. With more than 20 Exact products, even a list of 20 Exact matches can exchange some of them.
+
+Many search systems retrieve candidates before ranking, comparing or generating a response~\cite{karpukhin2020dense,yates2021pretrained,kim2026sageo}. Catalogs store information in fields~\cite{guha2016schema}, and dense retrieval often turns these fields into a sequence~\cite{choi2020semantic,freymuth2025charm}. Listing seat height before color preserves both facts. It can still change a score, and a small score difference can decide whether a product reaches the next stage. Throughout this paper, visibility means inclusion in an offline candidate set.
+
+We study three linked questions. \textbf{RQ1} asks whether a target's score can cross a cutoff with every competitor fixed, even when the entire target input fits. \textbf{RQ2} asks when catalog-wide changes replace highest-grade products at unchanged Recall and which differences survive a fixed reranker. \textbf{RQ3} asks which products deterministic ordering rules retain or omit and how lexical fusion changes Recall and instability at the same cutoff.
+
+We compare two interventions under seven schedules, then use archived rankings and fixed scores to trace product IDs across both stages.

@@ -1,0 +1,50 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.92}
+\caption{
+Catalog-wide control results on common supports.
+Cells list Recall@100 (R) / nDCG@20, adding VI@100 where indicated.
+R and VI are percentages. nDCG is on the 0--1 scale.
+Raw Recall and nDCG are averaged over seven schedules.
+Canonical VI is zero by construction under deterministic retrieval.
+Panel A covers five encoders. Panel B covers MiniLM/BGE.
+}
+\label{tab:strategy_joint}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textbf{A. Canonical dense retrieval for all five encoders}}\\
+Encoder & Raw dense (R / nDCG / VI) & Ascending (R / nDCG) & Descending (R / nDCG) & Type priority (R / nDCG)\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{WANDS}}\\
+MiniLM~\cite{wang2020minilm} & 56.61 / 0.6323 / 21.89 & 56.05 / 0.6264 & 56.16 / 0.6341 & 57.19 / 0.6312 \\
+BGE~\cite{xiao2024c} & 63.62 / 0.7008 / 12.30 & 63.24 / 0.6981 & 63.61 / 0.7023 & 63.56 / 0.7030 \\
+GTE~\cite{warner2025smarter,zhang2024mgte} & 62.57 / 0.6951 / 13.48 & 62.63 / 0.6975 & 61.89 / 0.6950 & 62.63 / 0.6986 \\
+EmbeddingGemma~2~\cite{embeddinggemma2modelcard} & 72.46 / 0.7677 / 8.90 & 72.67 / 0.7679 & 72.59 / 0.7679 & 72.48 / 0.7699 \\
+Harrier~\cite{harrier06bmodelcard} & 68.89 / 0.7541 / 6.47 & 68.69 / 0.7527 & 68.89 / 0.7528 & 68.95 / 0.7562 \\
+\addlinespace[2pt]
+\multicolumn{5}{@{}l}{\textit{ESCI}}\\
+MiniLM~\cite{wang2020minilm} & 86.19 / 0.6019 / 1.41 & 86.41 / 0.6015 & 86.38 / 0.6008 & 86.36 / 0.6013 \\
+BGE~\cite{xiao2024c} & 91.04 / 0.6623 / 0.72 & 91.05 / 0.6632 & 91.01 / 0.6612 & 91.09 / 0.6629 \\
+GTE~\cite{warner2025smarter,zhang2024mgte} & 88.77 / 0.6419 / 2.24 & 88.80 / 0.6410 & 88.71 / 0.6426 & 88.83 / 0.6414 \\
+EmbeddingGemma~2~\cite{embeddinggemma2modelcard} & 94.32 / 0.7346 / 0.51 & 94.41 / 0.7350 & 94.39 / 0.7353 & 94.41 / 0.7350 \\
+Harrier~\cite{harrier06bmodelcard} & 93.05 / 0.7057 / 0.50 & 93.05 / 0.7068 & 93.07 / 0.7062 & 93.05 / 0.7067 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textbf{B. Additional controls with R@100 / nDCG@20 / VI@100}}\\
+Method & WANDS / MiniLM & WANDS / BGE & ESCI / MiniLM & ESCI / BGE\\
+\midrule
+Set-Mean~\cite{zaheer2017deep} & 58.81 / 0.6366 / 0.00 & 61.82 / 0.6841 / 0.00 & 84.50 / 0.5887 / 0.00 & 88.95 / 0.6371 / 0.00 \\
+Centroid ($M{=}2$)~\cite{bhandari2026tabular,murphy2018janossy} & 56.44 / 0.6395 / 0.00 & 63.96 / 0.7051 / 0.00 & 86.33 / 0.6033 / 0.00 & 91.07 / 0.6621 / 0.00 \\
+Multi-vector ($M{=}2$)~\cite{luan2021sparse} & 57.04 / 0.6401 / 0.00 & 64.00 / 0.7038 / 0.00 & 86.35 / 0.6029 / 0.00 & 91.09 / 0.6639 / 0.00 \\
+BM25~\cite{robertson2009probabilistic} & 63.23 / 0.6548 / 0.00 & 63.23 / 0.6548 / 0.00 & 82.83 / 0.6151 / 0.00 & 82.83 / 0.6151 / 0.00 \\
+Raw hybrid~\cite{cormack2009reciprocal} & 65.55 / 0.6983 / 11.08 & 67.77 / 0.7254 / 7.05 & 89.57 / 0.6404 / 0.56 & 91.61 / 0.6690 / 0.74 \\
+Canon. hybrid: ascending & 65.61 / 0.6960 / 0.00 & 68.15 / 0.7239 / 0.00 & 89.51 / 0.6392 / 0.00 & 91.55 / 0.6710 / 0.00 \\
+Canon. hybrid: descending & 65.29 / 0.6979 / 0.00 & 67.93 / 0.7272 / 0.00 & 89.66 / 0.6405 / 0.00 & 91.55 / 0.6690 / 0.00 \\
+Canon. hybrid: type priority & 65.71 / 0.6988 / 0.00 & 67.83 / 0.7262 / 0.00 & 89.54 / 0.6392 / 0.00 & 91.57 / 0.6709 / 0.00 \\
+\bottomrule
+\end{tabular*}
+\end{table*}

@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{2pt}
+\caption{Raw hybrid minus raw dense at the same cutoff, in percentage points with paired 95\% intervals. Positive Recall differences mean higher coverage. Negative VI differences mean fewer crossings.}
+\label{tab:fusion}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Dataset & Encoder & $K$ & $\Delta$Recall@$K$ [95\% CI] & $\Delta$VI@$K$ [95\% CI] \\
+\midrule
+WANDS & MiniLM & 20 & $+6.55$ $[+4.81, +8.42]$ & $-5.88$ $[-8.04, -3.85]$ \\
+ &  & 100 & $+8.93$ $[+7.21, +10.82]$ & $-10.81$ $[-12.93, -8.82]$ \\
+ & BGE & 20 & $+2.04$ $[+0.85, +3.32]$ & $-4.41$ $[-6.10, -2.85]$ \\
+ &  & 100 & $+4.15$ $[+2.55, +5.82]$ & $-5.26$ $[-7.05, -3.56]$ \\
+\midrule
+ESCI & MiniLM & 20 & $+3.91$ $[+2.12, +5.76]$ & $-0.77$ $[-1.91, +0.31]$ \\
+ &  & 100 & $+3.37$ $[+2.18, +4.69]$ & $-0.85$ $[-1.50, -0.30]$ \\
+ & BGE & 20 & $+1.01$ $[-0.83, +2.79]$ & $-1.35$ $[-2.38, -0.40]$ \\
+ &  & 100 & $+0.57$ $[-0.21, +1.37]$ & $+0.02$ $[-0.41, +0.57]$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}

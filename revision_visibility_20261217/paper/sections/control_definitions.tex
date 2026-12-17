@@ -1,0 +1,25 @@
+\begin{table}[t]
+    \centering
+    \caption{Controls and storage per product. Inv.\ denotes invariance to incoming order. $N$ normalizes a vector, $C_c$ sorts entries and $\mathbf{u}_j$ embeds fixed view $j$. Appendix~\ref{app:control_construction} defines the remaining terms.}
+    \label{tab:design_controls}
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{@{}l l c c@{}}
+        \toprule
+        Control & Representation or score & Inv. & \shortstack{Dense\\vectors} \\
+        \midrule
+        \multicolumn{4}{@{}l}{\textit{Dense controls}} \\[2pt]
+        Raw dense        & $E_p(x_s(p))$ & $\times$ & 1 \\
+        Canonical        & $E_p(C_c(x_s(p)))$ & $\checkmark$ & 1 \\
+        Set-Mean         & $N(0.5\,t(p)+0.5\,h(p))$ & $\checkmark$ & 1 \\
+        Centroid         & $N\!\left(\frac{1}{M}\sum_{j=1}^{M}\mathbf{u}_j\right)$ & $\checkmark$ & 1 \\
+        Multi-vector     & $\max_j \langle E_q(q),\mathbf{u}_j\rangle$ & $\checkmark$ & $M$ \\[4pt]
+        \midrule
+        \multicolumn{4}{@{}l}{\textit{Lexical and hybrid controls}} \\[2pt]
+        BM25             & $S_{\mathrm{BM25}}(q,p)$, bag-of-words & $\checkmark$ & 0 \\
+        Raw hybrid       & $\mathrm{RRF}_{60}(R_{\mathrm{raw},s},R_{\mathrm{BM25}})$ & $\times$ & 1 \\
+        Canonical hybrid & $\mathrm{RRF}_{60}(R_{\mathrm{canon},c},R_{\mathrm{BM25}})$ & $\checkmark$ & 1 \\
+        \bottomrule
+    \end{tabular}
+\end{table}

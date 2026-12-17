@@ -1,0 +1,416 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{28}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
+
+\bibitem[Bagga et~al\mbox{.}(2025)]%
+        {bagga2025egeo}
+\bibfield{author}{\bibinfo{person}{Puneet~S. Bagga}, \bibinfo{person}{Vivek~F.
+  Farias}, \bibinfo{person}{Tamar Korkotashvili}, \bibinfo{person}{Tianyi
+  Peng}, {and} \bibinfo{person}{Yuhang Wu}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{E-GEO: A Testbed for Generative Engine Optimization
+  in E-Commerce}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2511.20867}}
+  (\bibinfo{year}{2025}).
+\newblock
+
+
+\bibitem[Bhandari et~al\mbox{.}(2026)]%
+        {bhandari2026tabular}
+\bibfield{author}{\bibinfo{person}{Kushal~Raj Bhandari},
+  \bibinfo{person}{Adarsh Singh}, \bibinfo{person}{Jianxi Gao},
+  \bibinfo{person}{Soham Dan}, {and} \bibinfo{person}{Vivek Gupta}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Improving Robustness of Tabular Retrieval via
+  Representational Stability}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2604.24040}}
+  (\bibinfo{year}{2026}).
+\newblock
+
+
+\bibitem[Chen et~al\mbox{.}(2022)]%
+        {wands}
+\bibfield{author}{\bibinfo{person}{Yan Chen}, \bibinfo{person}{Shujian Liu},
+  \bibinfo{person}{Zheng Liu}, \bibinfo{person}{Weiyi Sun},
+  \bibinfo{person}{Linas Baltrunas}, {and} \bibinfo{person}{Benjamin
+  Schroeder}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{WANDS: Dataset for Product Search Relevance
+  Assessment}. In \bibinfo{booktitle}{\emph{Proceedings of the 44th European
+  Conference on Information Retrieval}}. \bibinfo{pages}{128--141}.
+\newblock
+
+
+\bibitem[Choi et~al\mbox{.}(2020)]%
+        {choi2020semantic}
+\bibfield{author}{\bibinfo{person}{Jason~Ingyu Choi}, \bibinfo{person}{Surya
+  Kallumadi}, \bibinfo{person}{Bhaskar Mitra}, \bibinfo{person}{Eugene
+  Agichtein}, {and} \bibinfo{person}{Faizan Javed}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Semantic Product Search for Matching Structured
+  Product Catalogs in E-Commerce}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2008.08180}}
+  (\bibinfo{year}{2020}).
+\newblock
+
+
+\bibitem[Cong et~al\mbox{.}(2023)]%
+        {cong2023observatory}
+\bibfield{author}{\bibinfo{person}{Tianji Cong}, \bibinfo{person}{Madelon
+  Hulsebos}, \bibinfo{person}{Zhenjie Sun}, \bibinfo{person}{Paul Groth}, {and}
+  \bibinfo{person}{HV Jagadish}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Observatory: Characterizing embeddings of
+  relational tables}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2310.07736}}
+  (\bibinfo{year}{2023}).
+\newblock
+
+
+\bibitem[Cormack et~al\mbox{.}(2009)]%
+        {cormack2009reciprocal}
+\bibfield{author}{\bibinfo{person}{Gordon~V Cormack},
+  \bibinfo{person}{Charles~LA Clarke}, {and} \bibinfo{person}{Stefan
+  Buettcher}.} \bibinfo{year}{2009}\natexlab{}.
+\newblock \showarticletitle{Reciprocal rank fusion outperforms condorcet and
+  individual rank learning methods}. In \bibinfo{booktitle}{\emph{Proceedings
+  of the 32nd international ACM SIGIR conference on Research and development in
+  information retrieval}}. \bibinfo{pages}{758--759}.
+\newblock
+
+
+\bibitem[Freymuth et~al\mbox{.}(2025)]%
+        {freymuth2025charm}
+\bibfield{author}{\bibinfo{person}{Niklas Freymuth}, \bibinfo{person}{Dong
+  Liu}, \bibinfo{person}{Thomas Ricatte}, {and} \bibinfo{person}{Saab
+  Mansour}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Hierarchical Multi-field Representations for
+  Two-Stage E-commerce Retrieval}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2501.18707}}
+  (\bibinfo{year}{2025}).
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2501.18707}
+\showURL{%
+\tempurl}
+
+
+\bibitem[{Google DeepMind}(2026)]%
+        {embeddinggemma2modelcard}
+\bibfield{author}{\bibinfo{person}{{Google DeepMind}}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{EmbeddingGemma 2} Model Card}.
+\newblock \bibinfo{howpublished}{Hugging Face}.
+\newblock
+\urldef\tempurl%
+\url{https://huggingface.co/google/embeddinggemma-2}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{Accessed 22 October 2026}.
+
+
+\bibitem[Guha et~al\mbox{.}(2016)]%
+        {guha2016schema}
+\bibfield{author}{\bibinfo{person}{Ramanathan~V Guha}, \bibinfo{person}{Dan
+  Brickley}, {and} \bibinfo{person}{Steve Macbeth}.}
+  \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{Schema. org: evolution of structured data on the
+  web}.
+\newblock \bibinfo{journal}{\emph{Commun. ACM}} \bibinfo{volume}{59},
+  \bibinfo{number}{2} (\bibinfo{year}{2016}), \bibinfo{pages}{44--51}.
+\newblock
+
+
+\bibitem[J{\"a}rvelin and Kek{\"a}l{\"a}inen(2002)]%
+        {jarvelin2002cumulated}
+\bibfield{author}{\bibinfo{person}{Kalervo J{\"a}rvelin} {and}
+  \bibinfo{person}{Jaana Kek{\"a}l{\"a}inen}.} \bibinfo{year}{2002}\natexlab{}.
+\newblock \showarticletitle{Cumulated gain-based evaluation of IR techniques}.
+\newblock \bibinfo{journal}{\emph{ACM Transactions on Information Systems
+  (TOIS)}} \bibinfo{volume}{20}, \bibinfo{number}{4} (\bibinfo{year}{2002}),
+  \bibinfo{pages}{422--446}.
+\newblock
+
+
+\bibitem[Karpukhin et~al\mbox{.}(2020)]%
+        {karpukhin2020dense}
+\bibfield{author}{\bibinfo{person}{Vladimir Karpukhin}, \bibinfo{person}{Barlas
+  Oguz}, \bibinfo{person}{Sewon Min}, \bibinfo{person}{Patrick Lewis},
+  \bibinfo{person}{Ledell Wu}, \bibinfo{person}{Sergey Edunov},
+  \bibinfo{person}{Danqi Chen}, {and} \bibinfo{person}{Wen-tau Yih}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Dense passage retrieval for open-domain question
+  answering}. In \bibinfo{booktitle}{\emph{Proceedings of the 2020 conference
+  on empirical methods in natural language processing (EMNLP)}}.
+  \bibinfo{pages}{6769--6781}.
+\newblock
+
+
+\bibitem[Kim et~al\mbox{.}(2026)]%
+        {kim2026sageo}
+\bibfield{author}{\bibinfo{person}{Sunghwan Kim}, \bibinfo{person}{Wooseok
+  Jeong}, \bibinfo{person}{Serin Kim}, \bibinfo{person}{Sangam Lee}, {and}
+  \bibinfo{person}{Dongha Lee}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{{SAGEO} Arena: A Realistic Environment for
+  Evaluating Search-Augmented Generative Engine Optimization}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 32nd ACM SIGKDD Conference on
+  Knowledge Discovery and Data Mining}}.
+\newblock
+\href{https://doi.org/10.1145/3770855.3818146}{doi:\nolinkurl{10.1145/3770855.3818146}}
+
+
+\bibitem[Lee et~al\mbox{.}(2019)]%
+        {lee2019set}
+\bibfield{author}{\bibinfo{person}{Juho Lee}, \bibinfo{person}{Yoonho Lee},
+  \bibinfo{person}{Jungtaek Kim}, \bibinfo{person}{Adam Kosiorek},
+  \bibinfo{person}{Seungjin Choi}, {and} \bibinfo{person}{Yee~Whye Teh}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Set transformer: A framework for attention-based
+  permutation-invariant neural networks}. In
+  \bibinfo{booktitle}{\emph{International conference on machine learning}}.
+  PMLR, \bibinfo{pages}{3744--3753}.
+\newblock
+
+
+\bibitem[Luan et~al\mbox{.}(2021)]%
+        {luan2021sparse}
+\bibfield{author}{\bibinfo{person}{Yi Luan}, \bibinfo{person}{Jacob
+  Eisenstein}, \bibinfo{person}{Kristina Toutanova}, {and}
+  \bibinfo{person}{Michael Collins}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Sparse, dense, and attentional representations for
+  text retrieval}.
+\newblock \bibinfo{journal}{\emph{Transactions of the Association for
+  Computational Linguistics}}  \bibinfo{volume}{9} (\bibinfo{year}{2021}),
+  \bibinfo{pages}{329--345}.
+\newblock
+
+
+\bibitem[MacAvaney et~al\mbox{.}(2022)]%
+        {macavaney2022abnirml}
+\bibfield{author}{\bibinfo{person}{Sean MacAvaney}, \bibinfo{person}{Sergey
+  Feldman}, \bibinfo{person}{Nazli Goharian}, \bibinfo{person}{Doug Downey},
+  {and} \bibinfo{person}{Arman Cohan}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{ABNIRML: Analyzing the behavior of neural IR
+  models}.
+\newblock \bibinfo{journal}{\emph{Transactions of the Association for
+  Computational Linguistics}}  \bibinfo{volume}{10} (\bibinfo{year}{2022}),
+  \bibinfo{pages}{224--239}.
+\newblock
+
+
+\bibitem[{Microsoft}(2026)]%
+        {harrier06bmodelcard}
+\bibfield{author}{\bibinfo{person}{{Microsoft}}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{Harrier-OSS-v1-0.6B} Model Card}.
+\newblock \bibinfo{howpublished}{Hugging Face}.
+\newblock
+\urldef\tempurl%
+\url{https://huggingface.co/microsoft/harrier-oss-v1-0.6b}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{Accessed 22 October 2026}.
+
+
+\bibitem[Murphy et~al\mbox{.}(2019)]%
+        {murphy2018janossy}
+\bibfield{author}{\bibinfo{person}{Ryan~L. Murphy},
+  \bibinfo{person}{Balasubramaniam Srinivasan}, \bibinfo{person}{Vinayak Rao},
+  {and} \bibinfo{person}{Bruno Ribeiro}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Janossy Pooling: Learning Deep
+  Permutation-Invariant Functions for Variable-Size Inputs}. In
+  \bibinfo{booktitle}{\emph{International Conference on Learning
+  Representations}}.
+\newblock
+\urldef\tempurl%
+\url{https://openreview.net/forum?id=BJluy2RcFm}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Reddy et~al\mbox{.}(2022)]%
+        {reddy2022shopping}
+\bibfield{author}{\bibinfo{person}{Chandan~K. Reddy}, \bibinfo{person}{Lluís
+  Màrquez}, \bibinfo{person}{Fran Valero}, \bibinfo{person}{Nikhil Rao},
+  \bibinfo{person}{Hugo Zaragoza}, \bibinfo{person}{Sambaran Bandyopadhyay},
+  \bibinfo{person}{Arnab Biswas}, \bibinfo{person}{Anlu Xing}, {and}
+  \bibinfo{person}{Karthik Subbian}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Shopping Queries Dataset: A Large-Scale {ESCI}
+  Benchmark for Improving Product Search}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2206.06588}}
+  (\bibinfo{year}{2022}).
+\newblock
+
+
+\bibitem[Robertson and Zaragoza(2009)]%
+        {robertson2009probabilistic}
+\bibfield{author}{\bibinfo{person}{Stephen Robertson} {and}
+  \bibinfo{person}{Hugo Zaragoza}.} \bibinfo{year}{2009}\natexlab{}.
+\newblock \showarticletitle{The probabilistic relevance framework: BM25 and
+  beyond}.
+\newblock \bibinfo{journal}{\emph{Foundations and trends{\textregistered} in
+  information retrieval}} \bibinfo{volume}{3}, \bibinfo{number}{4}
+  (\bibinfo{year}{2009}), \bibinfo{pages}{333--389}.
+\newblock
+\href{https://doi.org/10.1561/1500000019}{doi:\nolinkurl{10.1561/1500000019}}
+
+
+\bibitem[Solatorio et~al\mbox{.}(2026)]%
+        {solatorio2026field}
+\bibfield{author}{\bibinfo{person}{Aivin~V Solatorio}, \bibinfo{person}{Olivier
+  Dupriez}, {and} \bibinfo{person}{Rafael Macalaba}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Field Order Should Not Matter:
+  Permutation-Invariant Embedding Model Fine-Tuning for Structured Metadata
+  Retrieval}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2606.30473}}
+  (\bibinfo{year}{2026}).
+\newblock
+
+
+\bibitem[Wang et~al\mbox{.}(2020)]%
+        {wang2020minilm}
+\bibfield{author}{\bibinfo{person}{Wenhui Wang}, \bibinfo{person}{Furu Wei},
+  \bibinfo{person}{Li Dong}, \bibinfo{person}{Hangbo Bao}, \bibinfo{person}{Nan
+  Yang}, {and} \bibinfo{person}{Ming Zhou}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Minilm: Deep self-attention distillation for
+  task-agnostic compression of pre-trained transformers}.
+\newblock \bibinfo{journal}{\emph{Advances in neural information processing
+  systems}}  \bibinfo{volume}{33} (\bibinfo{year}{2020}),
+  \bibinfo{pages}{5776--5788}.
+\newblock
+
+
+\bibitem[Warner et~al\mbox{.}(2025)]%
+        {warner2025smarter}
+\bibfield{author}{\bibinfo{person}{Benjamin Warner}, \bibinfo{person}{Antoine
+  Chaffin}, \bibinfo{person}{Benjamin Clavi{\'e}}, \bibinfo{person}{Orion
+  Weller}, \bibinfo{person}{Oskar Hallstr{\"o}m}, \bibinfo{person}{Said
+  Taghadouini}, \bibinfo{person}{Alexis Gallagher}, \bibinfo{person}{Raja
+  Biswas}, \bibinfo{person}{Faisal Ladhak}, \bibinfo{person}{Tom Aarsen},
+  {et~al\mbox{.}}} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Smarter, better, faster, longer: A modern
+  bidirectional encoder for fast, memory efficient, and long context finetuning
+  and inference}. In \bibinfo{booktitle}{\emph{Proceedings of the 63rd annual
+  meeting of the association for computational linguistics (volume 1: Long
+  papers)}}. \bibinfo{pages}{2526--2547}.
+\newblock
+
+
+\bibitem[Xiao et~al\mbox{.}(2024)]%
+        {xiao2024c}
+\bibfield{author}{\bibinfo{person}{Shitao Xiao}, \bibinfo{person}{Zheng Liu},
+  \bibinfo{person}{Peitian Zhang}, \bibinfo{person}{Niklas Muennighoff},
+  \bibinfo{person}{Defu Lian}, {and} \bibinfo{person}{Jian-Yun Nie}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{C-pack: Packed resources for general chinese
+  embeddings}. In \bibinfo{booktitle}{\emph{Proceedings of the 47th
+  international ACM SIGIR conference on research and development in information
+  retrieval}}. \bibinfo{pages}{641--649}.
+\newblock
+
+
+\bibitem[Yang et~al\mbox{.}(2022)]%
+        {yang2022tableformer}
+\bibfield{author}{\bibinfo{person}{Jingfeng Yang}, \bibinfo{person}{Aditya
+  Gupta}, \bibinfo{person}{Shyam Upadhyay}, \bibinfo{person}{Luheng He},
+  \bibinfo{person}{Rahul Goel}, {and} \bibinfo{person}{Shachi Paul}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{TableFormer: Robust Transformer Modeling for
+  Table-Text Encoding}. In \bibinfo{booktitle}{\emph{Proceedings of ACL}}.
+  \bibinfo{pages}{528--537}.
+\newblock
+\href{https://doi.org/10.18653/v1/2022.acl-long.40}{doi:\nolinkurl{10.18653/v1/2022.acl-long.40}}
+
+
+\bibitem[Yates et~al\mbox{.}(2021)]%
+        {yates2021pretrained}
+\bibfield{author}{\bibinfo{person}{Andrew Yates}, \bibinfo{person}{Rodrigo
+  Nogueira}, {and} \bibinfo{person}{Jimmy Lin}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Pretrained transformers for text ranking: BERT and
+  beyond}. In \bibinfo{booktitle}{\emph{Proceedings of the 14th ACM
+  International Conference on web search and data mining}}.
+  \bibinfo{pages}{1154--1156}.
+\newblock
+
+
+\bibitem[Yu et~al\mbox{.}(2026)]%
+        {yu2026position}
+\bibfield{author}{\bibinfo{person}{Daegon Yu}, \bibinfo{person}{SeungYoon Han},
+  {and} \bibinfo{person}{Woomyoung Park}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Is Position Bias in Dense Retrievers Built In---or
+  Learned from Data?}. In \bibinfo{booktitle}{\emph{Proceedings of the 2026
+  Conference on Empirical Methods in Natural Language Processing}}.
+  \bibinfo{publisher}{Association for Computational Linguistics},
+  \bibinfo{address}{Budapest, Hungary}, \bibinfo{pages}{48287--48311}.
+\newblock
+\href{https://doi.org/10.18653/2026.emnlp-main.2123}{doi:\nolinkurl{10.18653/2026.emnlp-main.2123}}
+
+
+\bibitem[Zaheer et~al\mbox{.}(2017)]%
+        {zaheer2017deep}
+\bibfield{author}{\bibinfo{person}{Manzil Zaheer}, \bibinfo{person}{Satwik
+  Kottur}, \bibinfo{person}{Siamak Ravanbakhsh}, \bibinfo{person}{Barnabas
+  Poczos}, \bibinfo{person}{Russ~R Salakhutdinov}, {and}
+  \bibinfo{person}{Alexander Smola}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Deep sets}.
+\newblock \bibinfo{journal}{\emph{Advances in neural information processing
+  systems}}  \bibinfo{volume}{30} (\bibinfo{year}{2017}).
+\newblock
+
+
+\bibitem[Zhang et~al\mbox{.}(2024)]%
+        {zhang2024mgte}
+\bibfield{author}{\bibinfo{person}{Xin Zhang}, \bibinfo{person}{Yanzhao Zhang},
+  \bibinfo{person}{Dingkun Long}, \bibinfo{person}{Wen Xie},
+  \bibinfo{person}{Ziqi Dai}, \bibinfo{person}{Jialong Tang},
+  \bibinfo{person}{Huan Lin}, \bibinfo{person}{Baosong Yang},
+  \bibinfo{person}{Pengjun Xie}, \bibinfo{person}{Fei Huang}, {et~al\mbox{.}}}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{mgte: Generalized long-context text representation
+  and reranking models for multilingual text retrieval}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2024 conference on empirical
+  methods in natural language processing: industry track}}.
+  \bibinfo{pages}{1393--1412}.
+\newblock
+
+
+\end{thebibliography}

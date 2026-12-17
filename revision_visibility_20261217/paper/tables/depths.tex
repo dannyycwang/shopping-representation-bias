@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{2pt}
+\caption{Appearance-first minus source after fixed reranking. Cells count changes in final Recall@20 among all queries, those with equal first-stage Recall, or those with first-stage Recall of one on both sides. Up/down counts use all queries. The last column gives the mean paired difference in percentage points.}
+\label{tab:depths}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Dataset & Depth & All & Up/down & Equal & Both full & $\Delta$Recall@20 [95\% CI] \\
+\midrule
+WANDS & 50 & 62/308 & 26/36 & 17/178 & 0/59 & $-0.437$ $[-1.272, +0.210]$ \\
+ & 100 & 59/308 & 36/23 & 7/178 & 1/75 & $+0.662$ $[-0.031, +1.578]$ \\
+ & 200 & 42/308 & 23/19 & 8/188 & 2/108 & $+0.278$ $[-0.389, +1.138]$ \\
+ & 500 & 27/308 & 14/13 & 8/212 & 4/146 & $+0.536$ $[-0.004, +1.365]$ \\
+\midrule
+ESCI & 50 & 27/499 & 15/12 & 8/464 & 5/319 & $+0.169$ $[-0.361, +0.790]$ \\
+ & 100 & 12/499 & 7/5 & 3/483 & 2/375 & $+0.023$ $[-0.096, +0.137]$ \\
+ & 200 & 8/499 & 5/3 & 1/483 & 1/405 & $+0.060$ $[-0.054, +0.201]$ \\
+ & 500 & 7/499 & 2/5 & 3/489 & 3/435 & $-0.048$ $[-0.170, +0.073]$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}

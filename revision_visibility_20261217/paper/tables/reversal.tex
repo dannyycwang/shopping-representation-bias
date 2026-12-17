@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{2pt}
+\caption{BGE source versus reversed order, Top-100 to fixed reranker to Top-20. Groups compare highest-grade sets at 100. Scored gives complete queries over eligible queries. Changes and directions use complete queries. The last two columns give Top-20 survivors over highest-grade pairs unique to each side at 100. Dashes indicate no unique pairs.}
+\label{tab:reversal}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Dataset & Top-100 comparison & Scored & Final set changed & Recall changed & Up/down & Source only & Reverse only \\
+\midrule
+WANDS & Same set & 128/140 & 0/128 (0.0\%) & 0/128 (0.0\%) & 0/0 & --- & --- \\
+ & Equal count, different set & 24/25 & 20/24 (83.3\%) & 8/24 (33.3\%) & 2/6 & 17/130 & 20/130 \\
+ & Different count & 140/143 & 95/140 (67.9\%) & 53/140 (37.9\%) & 32/21 & 130/653 & 120/600 \\
+\midrule
+ESCI & Same set & 474/474 & 3/474 (0.6\%) & 3/474 (0.6\%) & 0/3 & --- & --- \\
+ & Equal count, different set & 1/1 & 1/1 (100.0\%) & 0/1 (0.0\%) & 0/0 & 1/1 & 0/1 \\
+ & Different count & 24/24 & 15/24 (62.5\%) & 13/24 (54.2\%) & 11/2 & 2/9 & 13/18 \\
+\bottomrule
+\end{tabular*}
+\end{table*}

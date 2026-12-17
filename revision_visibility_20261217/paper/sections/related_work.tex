@@ -1,0 +1,12 @@
+\section{Related Work}
+
+\subsection{From Product Records to Rankings}
+Field-aware retrieval can combine lexical and semantic signals~\cite{choi2020semantic} or use hierarchical representations for retrieval and ranking~\cite{freymuth2025charm}. E-GEO studies description rewriting within fixed candidate sets~\cite{bagga2025egeo}. SAGEO Arena follows edited documents through retrieval, reranking and generation~\cite{kim2026sageo}. We keep the record contents fixed and ask which products can reach the reranker.
+
+\subsection{Order and Position}
+TableFormer uses structural attention biases~\cite{yang2022tableformer}, while Observatory measures table embedding sensitivity to row and column order~\cite{cong2023observatory}. Bhandari et al.~\cite{bhandari2026tabular} study how table serialization affects retrieval. For structured metadata, Solatorio et al.~\cite{solatorio2026field} train with field permutations and evaluate aggregate nDCG@10. We compare product IDs within each query.
+
+One possible source of score changes is position bias within a document. Yu et al.~\cite{yu2026position} find that moving evidence in training examples can change which positions a dense retriever favors. Moving an attribute also changes its neighbors and sometimes which tokens fit. Our fixed-competitor test measures whether the score crosses a cutoff. It cannot separate these mechanisms.
+
+\subsection{Invariance and Evaluation}
+Deep Sets~\cite{zaheer2017deep}, Set Transformer~\cite{lee2019set} and Janossy pooling~\cite{murphy2018janossy} motivate symmetric aggregation and fixed views. Like diagnostic probes for neural rankers~\cite{macavaney2022abnirml}, our interventions test a specific behavior. We also compare the omissions that persist once a rule makes incoming order irrelevant.

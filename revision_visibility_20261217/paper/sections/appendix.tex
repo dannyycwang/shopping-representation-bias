@@ -1,0 +1,214 @@
+\appendix
+\input{sections/recent_results_tables}
+
+\section{Implementation and Evaluation Details}
+\label{app:control_construction}
+\paragraph{Encoder checkpoints.}
+MiniLM, BGE, GTE, EmbeddingGemma~2, and Harrier refer to
+\path{sentence-transformers/all-MiniLM-L6-v2},
+\path{BAAI/bge-base-en-v1.5},
+\path{Alibaba-NLP/gte-modernbert-base},
+\path{google/embeddinggemma-2}, and
+\path{microsoft/harrier-oss-v1-0.6b}, respectively.
+
+\subsection{Serialization Checks}
+\label{app:representation_audit}
+Audits check entry multiplicities, character and token multisets, numeric substrings, and source JSON values. Content preservation does not imply equal fluency or retention after truncation.
+
+Lexical rules sort by \texttt{entry.casefold()}, breaking ties with the original entry, in ascending or descending order. Type priority lowercases the text before the first colon (or the first 40 characters if no colon exists). Entries containing \texttt{producttype}, \texttt{type}, or \texttt{style} in that text come first. Each priority group then uses ascending lexical order.
+
+\subsection{Additional Encoder Audits}
+\label{app:recent_models}
+EmbeddingGemma~2 and Harrier use BF16 inference and FP32 scoring. Three repeat passes on 32 selected boundary pairs per encoder and dataset reproduce every checked cutoff decision. We selected Harrier after seeing the ESCI results for EmbeddingGemma~2. Neither follow-up was preregistered.
+
+\subsection{Randomness and Statistical Reporting}
+\label{app:control_randomness}
+ESCI queries are selected by SHA-256 hashes of
+\texttt{20260904:\allowbreak<query\_id>}. Primary shuffle seeds are 20260911--20260915. Fixed-view seeds are 20260971--20260977 ($M=2$ reported). Unless otherwise specified, intervals use 10,000 paired query-bootstrap resamples (seed 2026091701) with unadjusted 95\% percentile limits. Each sampled query retains all compared outcomes.
+
+\subsection{Control Construction}
+Encoders remain frozen. Write $N$ for $\ell_2$ normalization, with $E_p$ and $E_q$ returning unit vectors.
+\paragraph{Set-Mean.}\label{app:control_set_mean}
+We use symmetric pooling inspired by Deep Sets~\cite{zaheer2017deep}.
+For $t(p)=E_p(b(p))$ and $m_p>0$,
+\begin{align}
+h(p)&=N\!\left(m_p^{-1}\sum_{i=1}^{m_p}E_p(a_{p,i})\right),
+\label{eq:control_attribute_mean}\\
+v_{\mathrm{set}}(p)&=N\!\left(0.5t(p)+0.5h(p)\right),
+\label{eq:control_set_vector}
+\end{align}
+with $h(p)=0$ for $m_p=0$. The score is $\langle E_q(q),v_{\mathrm{set}}(p)\rangle$. Each occurrence, including duplicates, contributes to the mean. Independent encoding removes cross-entry attention. Symmetric pooling removes order dependence.
+
+\paragraph{Fixed-view controls.}\label{app:control_views}
+For $u_j=E_p(r_j(p))$, Centroid uses normalized
+averaging~\cite{bhandari2026tabular,murphy2018janossy}
+and Multi-vector uses maximum inner-product
+scoring~\cite{luan2021sparse}.
+\begin{align}
+v_{\mathrm{cent}}(p)&=N\!\left(M^{-1}\sum_{j=1}^{M}u_j\right),
+\label{eq:control_centroid}\\
+z_{\mathrm{multi}}(q,p)&=\max_{1\leq j\leq M}\langle E_q(q),u_j\rangle.
+\label{eq:control_multivector}
+\end{align}
+Views are independent of incoming order, but do not enumerate all permutations and may be truncated. Both controls encode $M$ views offline. Centroid stores one vector and multi-vector stores $M$.
+
+\paragraph{Lexical and hybrid scoring.}\label{app:control_hybrid}
+BM25~\cite{robertson2009probabilistic} uses $k_1=1.2$, $b=0.75$, and order-independent token counts, lengths, and corpus statistics. Equal-weight RRF ~\cite{cormack2009reciprocal} uses full-catalog ranks.
+\begin{equation}
+z_{\mathrm{RRF},b}(q,p)=\frac{1}{60+\rho_{\mathrm{BM25}}(q,p)}+
+\frac{1}{60+\rho_b(q,p)}.
+\label{eq:control_rrf}
+\end{equation}
+The dense branch $b$ is a raw schedule or a fixed canonical rule. Canonical hybrids share the same BM25 ranking without additional weight tuning, with sparse storage and branch-scoring costs.
+
+\paragraph{Reproducibility.}
+The original evaluation artifact is at \url{https://anonymous.4open.science/r/submission-artifact-3FF2}. The exploratory analyses additionally use archived per-query tables, candidate IDs and cross-encoder scores. Codex assisted with analysis code, recomputation and manuscript revision.
+
+\section{Additional Attribute-Order Results (RQ1)}
+\label{app:rq1}
+
+\subsection{Supports and Coverage of Target Orders}
+\label{app:ch6_coverage}
+Table~\ref{tab:rankall} contrasts target-only and catalog-wide VI@20 across all five encoders. Full supports contain 308 queries/21,299 pairs on WANDS and 499/4,434 on ESCI. MiniLM/BGE fully-fitting supports are 118/925 and 239/6,797 on WANDS, and 460/2,578 and 488/3,587 on ESCI (queries/pairs). GTE, EmbeddingGemma~2, and Harrier retain the complete supports.
+
+
+
+The expanded WANDS study (Table~\ref{tab:expanded_orders}) uses 7, 16, and 32 schedules on 128 queries/7,125 highest-label pairs selected by query-ID hash (additional seeds 2026092201--2026092225). Expanded-family fully-fitting supports are 48 queries/354 pairs for MiniLM and 92/2,186 for BGE. ESCI's seven primary schedules cover 1--6 distinct orders per target. Enumeration adds untested orders for 2,713 targets on unchanged supports.
+
+Competitors remain at source order, and supports are fixed across family sizes. Fitting requires every expanded-family target input to fit. One execution profile per encoder recomputes all conditions. All 40 repeated-input checks reproduce vectors and cutoff decisions.
+
+WANDS VI@20 increases by 7.18 percentage points for MiniLM (95\% CI [$5.73$,$8.89$]) and 6.09 for BGE ([$4.56$,$7.81$]).
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{
+Target-only VI@20 (\%) on fixed supports.
+WANDS compares 7 and 32 schedules.
+ESCI compares primary orders (mostly 4--6 per target)
+with all distinct orders ($\leq6$).
+Bold marks expanded-family results.
+}
+\label{tab:expanded_orders}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Full}
+& \multicolumn{2}{c}{Fully-fitting} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+WANDS / encoder & 7 & 32 & 7 & 32 \\
+\midrule
+MiniLM & 20.83 & \textbf{28.02}
+       & 11.36 & \textbf{16.61} \\
+BGE    & 11.42 & \textbf{17.51}
+       & 8.76  & \textbf{17.56} \\
+\midrule
+ESCI / encoder & Primary & All & Primary & All \\
+\midrule
+MiniLM & 2.91 & \textbf{3.25}
+       & 3.20 & \textbf{3.49} \\
+BGE    & 2.42 & \textbf{3.15}
+       & 2.55 & \textbf{3.35} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\input{tables/rankall}
+\subsection{Adjacent-Swap Protocol}
+\label{app:adjacent_swaps}
+We enumerate distinct single adjacent swaps from source order, excluding unchanged serializations. Eligible targets have at least one swap and all tested inputs fit, including special tokens. SHA-256 priorities (salt \texttt{20261001}) select up to 128 queries and 16 highest-label targets per query without retrieval outcomes. Samples contain 117 queries/712 pairs for WANDS/MiniLM, 128/1,319 for WANDS/BGE, 128/641 for ESCI/MiniLM, and 128/769 for ESCI/BGE.
+
+Queries and competitors remain fixed.
+Figure~\ref{fig:adjacent_swap_case_aggregate} reports query-macro Top-20 crossing rates with 95\% percentile intervals (10,000 query-bootstrap resamples, seed 2026100101). All swaps pass content-preservation and no-truncation audits. Three repeated passes reproduce every observed crossing
+at $K\in\{20,100\}$.
+
+\section{Additional Membership Results (RQ2)}
+\label{app:ch6_membership}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.91\textwidth]{figures/app_rq2_membership_k20_five_models.pdf}
+\caption{Catalog-wide Top-20 membership changes from $C_0$ across five encoders.
+Bars show query-macro gain (teal, right) and loss (orange, left) percentages
+of highest-label support. Black points show mean $\Delta$Recall@20 in percentage points (pp), with unadjusted 95\% paired query-bootstrap intervals
+from 10,000 resamples with replacement.}
+\label{fig:rq2_membership_k20}
+
+\Description{Query-macro gains and losses relative to source order can both be large even when the net difference is near zero.}
+\end{figure*}
+\begin{table*}[t]
+\AppendixMembershipTable
+\end{table*}
+
+\subsection{Gains, Losses, and Net Effectiveness}
+Figure~\ref{fig:rq2_membership_k20} shows all six source-order contrasts for five encoders on both datasets. Gain and loss counts are divided by $|H_q|$ and averaged across queries.
+Their sum measures membership change. Their difference equals mean $\Delta$Recall@20. Nonnegative losses are plotted left.
+Table~\ref{tab:recent_membership} reports EmbeddingGemma~2 and Harrier results with fully retained target inputs. Sizable membership changes coexist with paired Recall intervals
+containing zero, which does not establish effectiveness equivalence. Figure~\ref{fig:rq2_membership} separately reports exact within-query cancellation.
+
+\paragraph{Graded contrasts.}
+Of the 60 unadjusted paired intervals for mean $\Delta$nDCG@20 against source order, eight lie below zero, two above and 50 contain zero. These contrasts share their source rankings.
+
+\subsection{Graded Effectiveness with Incomplete Judgments}
+\label{app:ch6_graded}
+The two nDCG conventions yield different trends on ESCI/BGE. Compared with raw dense, raw hybrid increases nDCG@20 from 0.6623 to 0.6690 (Table~\ref{tab:strategy_joint}) but decreases cNDCG@20 from 0.8137 to 0.8054.
+
+\paragraph{Frame evidence.}
+Using BGE with native truncation on WANDS, we checked all 24 products in the Top-20 union for \emph{wooden chair outdoor}. Under reversal the number with documented solid-wood frames falls from eight to six. Three records explicitly indicate other materials under source order and five under reversal. The same eight ambiguous records and one record lacking evidence remain in both lists. We leave these nine unresolved. The frame check is distinct from the benchmark's Exact label. Recall stays at $7/42$ while nDCG changes from 0.434 to 0.429. This selected case supports no prevalence estimate across queries.
+
+\subsection{Fixed-Score Replay}\label{app:replay}
+\input{tables/appearance}
+\input{tables/depths}
+
+For each candidate we recover the catalog index and join its query ID and product ID to one archived score from \path{cross-encoder/ms-marco-MiniLM-L-6-v2}. The scorer used one fixed serialization per product (the archived M2C0 text) and a 256-token joint limit. We sort by decreasing score and then increasing catalog index. The original order-specific reranking runs used different texts, so we discard their scores. Replaying source and appearance-first lists recovers all 20 saved IDs in order for every eligible query and depth.
+
+\paragraph{Reversal.}
+We use the source list from the fixed-score experiment and the saved reversed BGE Top-100. The highest-grade IDs on each side agree exactly with the original catalog ranks at 100. A second archived source retrieval differs in Top-100 membership for 31 ESCI queries and no WANDS queries. Substituting that source list leaves every final highest-grade set unchanged.
+
+All source candidates have fixed scores. The reversed lists lack 28 scores across 16 WANDS queries, none for an Exact product. We exclude these queries from the complete-score rates in Table~\ref{tab:reversal}. To bound the full sample, for $m$ missing scores we let $j$ range from 0 to $\min(m,20)$. If $j$ unscored candidates enter, the other places go to the first $20-j$ scored products. We evaluate each possible prefix and sum query-specific minima and maxima. Among 140 same-set queries, both final set and Recall changes range from one to three. Among 143 different-count queries, the counts are fixed at 97 and 55. Among 25 exchange queries, the full-sample directional survival counts are exactly 17/131 and 20/131. These bounds require no assumption about why scores are missing.
+
+\paragraph{Appearance-first.}
+The rule prioritizes fields containing color, finish, pattern or upholstery. It checks the lowercased text before the first colon or the first 40 characters if there is no colon. Each group uses ascending lexical order. We selected this rule by WANDS development Recall@100, breaking ties by condensed nDCG and simplicity. We compare it to source independently of reversal. Table~\ref{tab:appearance} follows IDs at depth 100. Table~\ref{tab:depths} uses the original paired bootstrap seed 20260907 with 10,000 draws per dataset and depth. At depth 200, ESCI query 96535 retrieves all 28 E products on both sides. Its final E count rises from 18 to 19. This change is possible through competition alone.
+
+\section{Additional Control Results (RQ3)}
+\label{app:ch6_transitions}
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{1pt}
+\caption{Canonical outcomes for raw cutoff-crossing
+products at $K=20$.
+Cells give included / omitted percentages of all highest-label
+products (query macro).
+W and E denote WANDS and ESCI. EG2 denotes EmbeddingGemma~2.}
+\label{tab:ch6_all_transitions}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Data & Model & Asc. & Desc. & Type\\
+\midrule
+W & MiniLM & 7.57 / 12.01 & 8.43 / 11.15 & 8.33 / 11.25 \\
+ & BGE & 5.37 / 6.56 & 5.79 / 6.15 & 5.70 / 6.23 \\
+ & EG2 & 5.13 / 5.21 & 5.05 / 5.29 & 5.30 / 5.04 \\
+ & Harrier & 3.83 / 4.25 & 3.60 / 4.48 & 3.76 / 4.32 \\
+\midrule
+E & MiniLM & 2.04 / 2.00 & 2.03 / 2.00 & 2.02 / 2.02 \\
+ & BGE & 1.95 / 1.71 & 1.75 / 1.91 & 1.93 / 1.73 \\
+ & EG2 & 1.03 / 1.36 & 1.42 / 0.96 & 1.05 / 1.34 \\
+ & Harrier & 1.37 / 1.82 & 1.89 / 1.30 & 1.41 / 1.79 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+\input{sections/control_results}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{figures/rq3_five_models_paired.pdf}
+\caption{Recall@20 differences between each canonical rule and the raw dense seven-schedule mean, in percentage points. Markers show estimates and whiskers show unadjusted 95\% paired query-bootstrap intervals from 10,000 resamples. Positive values favor canonical retrieval. Overall, 28 of 30 intervals contain zero. Horizontal scales differ by dataset.}
+\label{fig:rq3_paired}
+\Description{Thirty canonical Recall comparisons cover five models, two datasets, and three rules. Only WANDS BGE type priority and GTE descending have intervals excluding zero.}
+\end{figure*}
+
+\subsection{Fixed Inclusions and Omissions}
+Table~\ref{tab:strategy_joint} gives all controls. In Table~\ref{tab:ch6_all_transitions}, the included and omitted shares sum to raw VI@20 up to rounding. A canonical order can also fall outside the tested family. Across the twelve EmbeddingGemma~2 and Harrier comparisons, 0.025--0.279\% of highest-grade support moves from consistent inclusion to omission, and 0.025--0.269\% moves the other way.
+
+\subsection{Paired Comparisons}
+In Figure~\ref{fig:rq3_paired}, the two intervals excluding zero are WANDS/BGE type priority ($+0.445$ points) and WANDS/GTE descending ($-0.601$). For WANDS/BGE ascending
+canonical hybrid, $\Delta$Recall@20 versus raw hybrid has CI
+$[-1.370, -0.084]$ percentage points. Its $\Delta$nDCG@20
+intervals are $[0.0554, 0.0832]$ versus BM25 and
+$[0.0142, 0.0378]$ versus ascending canonical dense.
+These use different baselines and do not imply preservation
+relative to raw hybrid.

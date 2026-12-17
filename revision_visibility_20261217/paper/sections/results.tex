@@ -1,0 +1,91 @@
+\section{Experimental Evaluation}\label{sec:results}
+
+
+\subsection{Can a Target Cross a Fixed Cutoff? (RQ1)}
+\label{sec:results_rq1}
+
+Remove the target and consider the twentieth remaining competitor. Its score and tie priority stay fixed. Changing the target text matters for inclusion only if the new score places the target on the other side of this boundary. Position bias could move a score, as could changes in local context or truncation. Holding competitors fixed isolates the consequence of the score movement.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.75\columnwidth]{figures/figure1_target_only.png}
+\caption{Cutoff choice for \emph{teal chair} (WANDS/GTE). Source order ranks the Exact chair 11th and the fifth shuffle ranks it 939th. Both ranks qualify at 1,000. Only rank 11 qualifies at 20. The entries are schematic.}
+\label{fig:example}
+\Description{Changing the attribute order of a single chair moves it from rank 11 to rank 939 with all competitors fixed.}
+\end{figure}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.88\textwidth]{figures/rq1_five_models.pdf}
+\caption{Target-only VI@20 with all competitors fixed at source order. Points and whiskers show query-macro estimates and 95\% query-bootstrap intervals. Full and fully-fitting populations coincide for GTE, EmbeddingGemma 2 and Harrier.}
+\label{fig:rq1_target_fitting}
+\Description{All five encoders show cutoff crossing on both datasets, including on the fully-fitting supports.}
+\end{figure*}
+
+For the chair in Figure~\ref{fig:example}, the source score is 0.6974 and the fifth shuffle gives 0.6361. They straddle the Top-20 threshold of 0.6891. Both ranks are within the first 1,000, so the same large movement has no effect on inclusion at that depth. Reversal alone gives rank 468.
+
+Across seven schedules, target-only VI@20 ranges from 8.49 to 19.45\% on WANDS and 1.70 to 5.88\% on ESCI (Figure~\ref{fig:rq1_target_fitting}). With complete target inputs, WANDS MiniLM and BGE still show 10.59\% and 7.16\% crossing. Only 925 and 6,797 of the original 21,299 pairs qualify, respectively. Differences between full and fitting estimates therefore mix input length with target selection. The three longer-context models retain every target. Reordering the whole catalog also gives positive VI in all ten settings (Appendix~\ref{app:rq1}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.80\textwidth]{figures/adjacent_swap_case_aggregate_K20.png}
+\caption{A single adjacent swap moves a calendar from 19 to 21 with its full input retained. Panel B reports query-macro rates for sampled targets affected by at least one swap, with 95\% query-bootstrap intervals.}
+\label{fig:adjacent_swap_case_aggregate}
+\Description{The four adjacent-swap estimates range from 1.43 to 6.01 percent.}
+\end{figure*}
+
+\input{tables/distance}
+\paragraph{How close was the target?}
+We enumerate distinct adjacent swaps on sampled targets whose inputs always fit (Figure~\ref{fig:adjacent_swap_case_aggregate}). We group targets by source-rank distance from the boundary at 20.5, using bands up to 5, over 5 through 20, and over 20. These exploratory rates pool pairs within a band. For WANDS/BGE, 48 of 98 targets initially at ranks 16--25 cross at least once. Only 10 of 345 in the next band cross, and none of 876 at ranks 41 or worse do (Table~\ref{tab:distance}). All four samples show this gradient. Rank distance is a descriptive proxy for proximity, since scores need not be evenly spaced. The broader seven-order test also finds crossings from farther away (Table~\ref{tab:rankall}). Expanding from seven to 32 schedules on a fixed WANDS cohort raises VI@20 by 7.18 points for MiniLM and 6.09 for BGE (Table~\ref{tab:expanded_orders}).
+
+\subsection{When Does Equal Recall Hide Different Products? (RQ2)}
+\label{sec:results_rq2}
+\input{tables/strata}
+
+\paragraph{Two denominators.}
+Figure~\ref{fig:rq2_membership} counts all eligible queries. On WANDS/BGE, reversal changes Recall@20 for 114 queries, leaves the same Exact set for 121, and replaces Exact products at unchanged Recall for 73. Thus 73/308 (23.7\%) of all queries and 73/194 (37.6\%) of equal-Recall queries exhibit replacement. The gain and loss shares average 2.36\% and 2.26\% of each query's Exact products. Before rounding, their sum is 4.62\% and their difference is only $+0.094$ percentage points.
+
+\paragraph{How many products could fill the list?}
+We stratified queries by whether their number of highest-grade products exceeded the shortlist size. This analysis was exploratory. Under catalog-wide reversal, 30.6--44.5\% of WANDS queries with more than 20 Exact products exchanged Exact products at unchanged Recall@20. The range was 0.7--3.7\% for queries with at most 20. ESCI showed the same pattern (22.0--31.7\% versus 0.4--2.6\%). Each range spans five encoders (Table~\ref{tab:strata}).
+
+Only 41/499 ESCI queries (8.2\%) exceed 20 highest-grade judgments, compared with 173/308 (56.2\%) on WANDS. This difference in composition helps interpret Figure~\ref{fig:rq2_membership}. The strata reflect available labels. Judgment depth, query mix, fields and catalogs also differ. These comparisons cannot establish that label counts cause sensitivity or explain the difference in seven-order VI@100.
+
+We resampled queries independently within the two disjoint strata, retaining all five encoder outcomes together for each sampled query (10,000 draws, seed 20261217). The unadjusted 95\% percentile intervals for the gap exclude uncertainty from choosing this split after inspection.
+
+\paragraph{Two checks.}
+The group with $|H_q|>20$ has the higher replacement rate for each of five shuffles paired with source order, across all five encoders on each dataset. These 25 comparisons per dataset share queries and the source ranking. We then condition on both orders retrieving exactly $r$ highest-grade products, with $0<r<\min(20,|H_q|)$. This removes empty, perfectly filled and fully covered cases. For WANDS/BGE reversal the rates are 45/54 versus 5/35, and for ESCI/BGE they are 11/26 versus 5/184. The direction holds for all 30 encoder--order comparisons per dataset. These conditional rates have a different denominator from Table~\ref{tab:strata}.
+
+\paragraph{Adding graded quality.}
+Among WANDS/BGE queries with equal Recall and $|\Delta\mathrm{nDCG}@20|\leq10^{-12}$, 25/48 exchange Exact products. In 23 of these 25, both lists contain only Exact products. For \emph{anti fatigue mat}, five leave and five enter. Any all-Exact list gives Recall $20/307$ and nDCG 1 for this query. This illustrates a limit of both metrics. The preceding conditional check shows that replacements also occur away from this limit.
+
+\input{tables/reversal}
+
+\paragraph{What reaches a fixed reranker?}
+We now change the first-stage cutoff to 100 and follow a product ID through reranking to 20. We classify the two Top-100 lists afresh. A replacement at 20 in Figure~\ref{fig:rq2_membership} need not change membership at 100.
+
+Under BGE reversal, 25 WANDS queries exchange Exact products at equal Recall@100. Of the 24 with complete scores, 20 have different final Exact sets and eight have different final Recall@20 (two increases and six decreases). Thus 12 still have equal final Recall despite different final sets. Of 130 Exact pairs unique to the source Top-100, 17 reach its Top-20. On the reversed side, 20 of 130 do (Table~\ref{tab:reversal}). ESCI has just one query in this stratum, too few to infer a rate for similar queries.
+
+\input{tables/fixed}
+\input{tables/fusion}
+The fixed score cache covers both lists for 292/308 WANDS and 499/499 ESCI queries. We retain every candidate ID. Allowing every possible placement of the unscored candidates gives 20--21 final set changes and 8--9 Recall changes among all 25 WANDS exchange queries (Appendix~\ref{app:replay}). These bounds describe missing-score uncertainty.
+
+\paragraph{Two paths through the cutoff.}
+For \emph{counter top one cup hot water dispenser}, both lists retrieve two of four Exact products at 100. Source-only product 41483 finishes at rank 20 and reversal-only product 29733 at rank 10. Each is the sole Exact product on its final list. Both stages therefore have equal Recall across orders, yet the final lists share no Exact product.
+
+For \emph{cake plates with tops}, each side retrieves five of ten Exact products at 100. Neither of the two exchanged Exact products reaches 20. Instead, shared product 7321 moves from 20 to 21 at the same reranker score. Final Recall falls from $2/10$ to $1/10$ because of competition from other candidates.
+
+\paragraph{A separate appearance-first comparison.}
+A change in final Recall need not originate in an exchange of highest-grade candidates. With the development-selected appearance rule at depth 100, final Recall changes on 59/308 WANDS queries, including 7/178 with equal first-stage Recall. Only three of those seven exchanged Exact products at 100. The other four had identical Exact sets, including one that retrieved every Exact product on both sides. Other candidates can therefore change which shared Exact products survive. The mean difference is $+0.662$ points (95\% interval $[-0.031,1.578]$). All eight intervals across depths and datasets include zero (Tables~\ref{tab:appearance} and~\ref{tab:depths}).
+
+\subsection{Which Products Do Controls Retain? (RQ3)}
+\label{sec:results_rq3}
+
+
+\paragraph{Two fixed orders.}
+Sorting every record deterministically gives zero VI under incoming permutations. Two such rules need not retain the same products. With WANDS/Harrier at 20, ascending and descending order each retrieve 2,817 Exact pairs. They share 2,533. Each rule alone retrieves 284 that the other omits (Table~\ref{tab:fixed}). Of 18,198 omitted by both, 17,656 also miss every raw schedule. These are pooled query--product counts. Queries with many labels contribute more pairs here than in macro Recall.
+
+Across all five encoders, 28 of 30 paired Recall@20 intervals comparing canonical rules to raw means include zero (Figure~\ref{fig:rq3_paired}). This leaves room for substantial differences in the identities retrieved. Appendix~\ref{app:ch6_transitions} gives the full set of controls and transitions.
+
+\paragraph{Fusion at matched cutoffs.}
+For WANDS/BGE, combining raw dense and lexical retrieval raises Recall by 2.04 points and lowers VI by 4.41 points at 20. At 100 the changes are $+4.15$ and $-5.26$ points. Both intervals favor fusion at both cutoffs on WANDS for MiniLM and BGE (Table~\ref{tab:fusion}). On ESCI/MiniLM at 20 the VI interval includes zero, while at 100 both intervals favor fusion. On ESCI/BGE at 100 both include zero. Raw hybrid retains nonzero VI.
+
+If incoming order must never affect a deterministic ranking, compare fixed rules on development queries at the intended cutoff and inspect which products each consistently misses. Where some variation is acceptable, compare fusion at that same cutoff, including its additional lexical index and scoring cost.

@@ -1,0 +1,88 @@
+\section{From Attribute Order to Candidate Sets}\label{sec:method}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.83\textwidth]{figures/Fig2.png}
+\caption{The catalog-wide intervention applies a schedule to every record. The target-only intervention keeps all competitors fixed. Panel B follows a single product across orders. Panel C compares the relevant sets for one query.}
+\label{fig:interventions}
+\Description{Panels A, B and C illustrate two interventions, three inclusion states and a one-for-one exchange at Recall two thirds.}
+\end{figure*}
+
+
+\subsection{Records and Attribute Permutations}
+\label{sec:attribute_permutations}
+A product $p\in\mathcal P$ has fixed text $b(p)$ and $m_p$ attribute entries $a_{p,i}$. Each schedule $s$ in the finite family $\mathcal S$ specifies a permutation $\pi_s$ for each product, with $s=0$ denoting source order. Its serialization is
+\begin{equation}
+x_s(p) = \operatorname{serialize}\!\left(b(p), [a_{p,\pi_s(1)}, \dots, a_{p,\pi_s(m_p)}]\right),
+\label{eq:attribute_serialization}
+\end{equation}
+where each entry moves as a unit. We preserve duplicates, separators, section placement, titles and descriptions. Duplicate entries or short lists may give several schedules the same text.
+
+\subsection{Two Retrieval Interventions}\label{sec:retrieval_interventions}
+For unit query and product vectors we rank by decreasing $z(q,x)=\langle E_q(q),E_p(x)\rangle$. The query, encoder weights, catalog membership, judgments and tie priority stay fixed.
+
+\paragraph{Catalog-wide intervention.}
+For schedule $s$, every product uses its corresponding serialization, forming the index $\mathcal D_s^{\mathrm{cat}}=\{(u,x_s(u))\mid u\in\mathcal P\}$. The resulting rank $\rho_s^{\mathrm{cat}}(q,p)$ reflects changes to both the target product and its competitors. This intervention measures candidate inclusion under full-catalog reserialization.
+
+\paragraph{Target-only intervention.}
+For each evaluated target $p$, we instead construct a counterfactual index
+\begin{equation}
+\mathcal D_{s,p}^{\mathrm{tgt}}=
+\{(p,x_s(p))\}\cup
+\{(u,x_0(u)) \mid u\in\mathcal P, u\ne p\},
+\label{eq:target_index}
+\end{equation}
+where the original target is replaced once. Its rank $\rho_s^{\mathrm{tgt}}(q,p)$ thus depends on its own score against fixed competitors. Subtracting the two interventions cannot isolate a competitor effect (Figure~\ref{fig:interventions}A).
+
+For $d\in\{\mathrm{cat},\mathrm{tgt}\}$, inclusion is $I_{s,K}^{d}(q,p)=\mathbf{1}[\rho_s^d(q,p)\le K]$. To check for crossings with complete inputs, let $\ell_e$ count tokens including prefixes and special tokens, and $L_e$ be the encoder limit. We restrict evaluated targets to
+\begin{equation}
+\mathcal P_{\mathrm{fit}}^{(e)}=\{p\in\mathcal P \mid \max_s \ell_e(x_s(p))\le L_e\}.
+\end{equation}
+
+Competitors remain in the catalog and may be truncated.
+
+\subsection{Inclusion, Crossing and Omission}
+\label{sec:inclusion_states}
+
+Let $H_q$ contain products assigned the predefined highest relevance grade for query $q$. This set remains fixed across ordering schedules. For each relevant pair $(q,p)$ with $p\in H_q$, its inclusion fraction across tested schedules is
+\begin{equation}
+\bar I_K^d(q,p) = \frac{1}{|\mathcal S|} \sum_{s\in\mathcal S} I_{s,K}^d(q,p).
+\label{eq:inclusion_fraction}
+\end{equation}
+A pair exhibits \emph{consistent inclusion} if $\bar I_K^d(q,p)=1$, \emph{cutoff crossing} if $0<\bar I_K^d(q,p)<1$, and \emph{consistent omission} if $\bar I_K^d(q,p)=0$. These three states form a partition over the tested schedule family.
+
+We define visibility instability (VI) using the cutoff-crossing indicator
+\begin{equation}
+\mathrm{VI}_K^d(q,p)=
+\mathbf{1}\!\Big[
+\min_{s\in\mathcal S}\rho_s^d(q,p)\le K < \max_{s\in\mathcal S}\rho_s^d(q,p)
+\Big].
+\label{eq:visibility_instability}
+\end{equation}
+Zero VI covers both consistent inclusion and consistent omission (Figure~\ref{fig:interventions}B).
+
+We use $H_q^{\mathrm{elig}}=H_q$
+under full-support analysis and $H_q^{\mathrm{elig}}=H_q\cap\mathcal{P}_{\mathrm{fit}}^{(e)}$
+under fully-fitting analysis.
+Let $\mathcal{Q}_{\mathrm{elig}}$ denote queries with non-empty eligible target sets ($H_q^{\mathrm{elig}}\neq\varnothing$). The query-macro VI rate is
+\begin{equation}
+\mathrm{VI}_{K}^{d,\mathrm{macro}}
+= \frac{1}{|\mathcal{Q}_{\mathrm{elig}}|} \sum_{q\in\mathcal{Q}_{\mathrm{elig}}} \frac{1}{|H_q^{\mathrm{elig}}|} \sum_{p\in H_q^{\mathrm{elig}}} \mathrm{VI}_{K}^{d}(q,p),
+\label{eq:vi_macro}
+\end{equation}
+which weights queries equally. We report this as VI@$K$ in percent. The same averaging applies to both consistent states.
+
+\subsection{Retrieval Effectiveness and Membership Changes}
+\label{sec:effectiveness_membership}
+
+Under catalog-wide retrieval with ordering schedule $s$, let $A_{q,s,K}=H_q\cap\operatorname{TopK}(q,\mathcal D_s^{\mathrm{cat}})$ be the retrieved relevant products. Its recall is
+$R_{q,s,K}=|A_{q,s,K}|/|H_q|$. We distinguish source-order recall from recall averaged over the tested schedules, using the same eligible queries.
+Target-only outcomes come from separate indexes. A single Recall score cannot describe them.
+
+In Figure~\ref{fig:interventions}C the relevant set changes from $\{p_1,p_2\}$ to $\{p_1,p_3\}$ at Recall $2/3$.
+To compare two ordering schedules $a$ and $b$ under catalog-wide retrieval on the same support, define newly included products $G_{q,K}(a,b) = A_{q,b,K} \setminus A_{q,a,K}$ and newly omitted products $L_{q,K}(a,b) = A_{q,a,K} \setminus A_{q,b,K}$. Then 
+\begin{equation}
+R_{q,b,K} - R_{q,a,K}
+=
+\frac{|G_{q,K}(a,b)| - |L_{q,K}(a,b)|}{|H_q|}.\label{eq:balance}
+\end{equation}
+We count a \emph{replacement at unchanged Recall} exactly when $|G_{q,K}|=|L_{q,K}|>0$. Equation~\eqref{eq:balance} makes this a within-query test on integer counts. Unless explicitly conditioned, its denominator includes every eligible query, even those with changed Recall. A query contributes once regardless of how many products change. In contrast, VI averages product crossing rates within queries over the full schedule family. Neither quantity can be inferred from a small mean change in Recall across queries.

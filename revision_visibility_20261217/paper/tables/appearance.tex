@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{2pt}
+\caption{BGE source versus appearance-first order, Top-100 to fixed reranker to Top-20. Groups compare highest-grade sets at 100. Scored gives complete queries over eligible queries. Changes and directions use complete queries. The last two columns give Top-20 survivors over highest-grade pairs unique to each side at 100. Dashes indicate no unique pairs.}
+\label{tab:appearance}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Dataset & Top-100 comparison & Scored & Final set changed & Recall changed & Up/down & Source only & Rule only \\
+\midrule
+WANDS & Same set & 150/150 & 4/150 (2.7\%) & 4/150 (2.7\%) & 1/3 & --- & --- \\
+ & Equal count, different set & 28/28 & 18/28 (64.3\%) & 3/28 (10.7\%) & 1/2 & 23/148 & 22/148 \\
+ & Different count & 130/130 & 90/130 (69.2\%) & 52/130 (40.0\%) & 34/18 & 89/492 & 124/521 \\
+\midrule
+ESCI & Same set & 481/481 & 3/481 (0.6\%) & 3/481 (0.6\%) & 1/2 & --- & --- \\
+ & Equal count, different set & 2/2 & 1/2 (50.0\%) & 0/2 (0.0\%) & 0/0 & 1/2 & 0/2 \\
+ & Different count & 16/16 & 11/16 (68.8\%) & 9/16 (56.2\%) & 6/3 & 3/6 & 8/12 \\
+\bottomrule
+\end{tabular*}
+\end{table*}

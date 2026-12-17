@@ -1,0 +1,93 @@
+\documentclass[sigconf]{acmart}
+% The integrated appendix contains deferred floats; automatic end balancing
+% can discard their labels and create blank pages in this acmart version.
+\setkeys{acmart.cls}{balance=false}
+\settopmatter{printacmref=true,printccs=true,printfolios=true}
+\setcopyright{none}
+%\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference[WWW '27]{The ACM Web Conference 2027}{May 10--14, 2027}{Dublin, Ireland}
+\acmDOI{}
+\acmISBN{}
+\acmYear{2027}
+\copyrightyear{2027}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{multirow}
+\usepackage{xspace}
+\usepackage{microtype}
+\usepackage{float}
+\definecolor{shadecol}{gray}{0.93}     
+\definecolor{subtle}{gray}{0.45}        
+\emergencystretch=1em
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\dbltopfraction}{.92}
+\setcounter{dbltopnumber}{4}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\topfraction}{.88}
+\newcommand{\vi}{\mathrm{VI}}
+\newcommand{\cndcg}{\mathrm{cNDCG}}
+
+\title{Same Product, Different Visibility: Attribute-Order Sensitivity in Dense Retrieval}
+
+
+\author{Danny Yu-Chung Wang}
+\affiliation{%
+  \institution{Western Norway University of Applied Sciences}
+  \city{Bergen}
+  \country{Norway}
+}
+\email{ycw@hvl.no}
+\author{Jerry Chun-Wei Lin}
+\affiliation{%
+  \institution{Silesian University of Technology}
+  \city{Gliwice}
+  \country{Poland}
+}
+\email{jerrylin@ieee.org}
+
+\author{Lars Arne Jordanger}
+\affiliation{%
+  \institution{Western Norway University of Applied Sciences}
+  \city{Bergen}
+  \country{Norway}
+}
+\email{laj@hvl.no}
+\author{Mojtaba Yousefi}
+\affiliation{%
+  \institution{Western Norway University of Applied Sciences}
+  \city{Bergen}
+  \country{Norway}
+}
+\email{Mojtaba.yousefi@hvl.no}
+\begin{document}
+\begin{abstract}
+The same query can have the same Recall@20 and send different relevant products to a reranker. For \emph{parakeet toy} on WANDS, reversing attribute order across the catalog replaces one of two retrieved Exact products while Recall stays at $2/7$. We track highest-grade product identities across five frozen dense encoders on WANDS and ESCI. In an exploratory breakdown, replacements at unchanged Recall affect 30.6--44.5\% of WANDS queries with more than 20 Exact products and 0.7--3.7\% of those with at most 20. The corresponding ranges on ESCI are 22.0--31.7\% and 0.4--2.6\%. In a separate BGE analysis, we apply fixed reranker scores to two Top-100 lists per query. Among 24 fully scored WANDS queries with equal first-stage Recall and different Exact sets, 20 have different final Top-20 Exact sets and eight have different final Recall. Even a single adjacent swap can move a fully retained target across the cutoff with competitors fixed. Deterministic sorting removes dependence on incoming attribute order, yet different sorting rules omit different products. Evaluating candidate retrieval therefore requires tracking product identities at the cutoff used by each stage.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+ <concept><concept_id>10002951.10003317.10003331</concept_id><concept_desc>Information systems~Information retrieval</concept_desc><concept_significance>500</concept_significance></concept>
+ <concept><concept_id>10002951.10003317.10003347.10003350</concept_id><concept_desc>Information systems~Recommender systems</concept_desc><concept_significance>300</concept_significance></concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Information systems~Information retrieval}
+
+\keywords{Product search, Dense retrieval, Attribute-order sensitivity, Retrieval robustness, Candidate-set stability}
+
+\maketitle
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/problem}
+\input{sections/experiments}
+\input{sections/results}
+
+\input{sections/conclusion}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\input{sections/appendix}
+
+\end{document}

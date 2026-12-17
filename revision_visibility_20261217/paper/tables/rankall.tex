@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{2pt}
+\caption{Seven schedules. Source-rank bands show target-only crossings over all evaluated pairs in the band. The last column reports query-macro VI@20 (\%) for target-only, fully-fitting target-only and catalog-wide retrieval. EG2 denotes EmbeddingGemma 2.}
+\label{tab:rankall}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Dataset & Encoder & 16--25 & 1--15 or 26--40 & $\geq41$ & Target / Fit / Catalog \\
+\midrule
+WANDS & MiniLM & 683/976 (70.0\%) & 1261/3049 (41.4\%) & 711/17274 (4.1\%) & 19.45 / 10.59 / 19.58 \\
+ & BGE & 708/1075 (65.9\%) & 875/3497 (25.0\%) & 232/16727 (1.4\%) & 10.83 / 7.16 / 11.93 \\
+ & GTE & 800/1060 (75.5\%) & 1104/3370 (32.8\%) & 441/16869 (2.6\%) & 14.55 / 14.55 / 14.47 \\
+ & EG2 & 841/1242 (67.7\%) & 843/3947 (21.4\%) & 205/16110 (1.3\%) & 10.36 / 10.36 / 10.34 \\
+ & Harrier & 702/1185 (59.2\%) & 549/3749 (14.6\%) & 35/16365 (0.2\%) & 8.49 / 8.49 / 8.08 \\
+\midrule
+ESCI & MiniLM & 108/552 (19.6\%) & 30/2889 (1.0\%) & 0/993 (0.0\%) & 2.91 / 3.20 / 4.04 \\
+ & BGE & 102/592 (17.2\%) & 38/3083 (1.2\%) & 0/759 (0.0\%) & 2.42 / 2.55 / 3.66 \\
+ & GTE & 206/555 (37.1\%) & 88/3062 (2.9\%) & 2/817 (0.2\%) & 5.88 / 5.88 / 6.91 \\
+ & EG2 & 92/535 (17.2\%) & 13/3420 (0.4\%) & 0/479 (0.0\%) & 1.70 / 1.70 / 2.39 \\
+ & Harrier & 107/542 (19.7\%) & 14/3340 (0.4\%) & 0/552 (0.0\%) & 1.81 / 1.81 / 3.19 \\
+\bottomrule
+\end{tabular*}
+\end{table*}

@@ -1,0 +1,26 @@
+\newcommand{\AppendixMembershipTable}{%
+\begingroup
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\captionof{table}{Catalog-wide reversal for EmbeddingGemma~2
+and Harrier with fully retained target inputs ($K=20$).
+Membership change is gain plus loss
+(\% of highest-label support, query macro).
+$\Delta$Recall is in percentage points and $\Delta$nDCG
+on the 0--1 scale.
+Brackets give paired 95\% query-bootstrap intervals.
+Figure~\ref{fig:rq2_membership_k20} shows membership and Recall
+changes for all five encoders and six contrasts.}
+\label{tab:recent_membership}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Dataset & Encoder & Membership change & $\Delta$Recall@20 [95\% CI] & $\Delta$nDCG@20 [95\% CI]\\
+\midrule
+WANDS & EmbeddingGemma 2 & 4.88 & $-0.410$ [$-1.393$, $0.423$] & $0.0042$ [$-0.0001$, $0.0087$] \\
+ & Harrier 0.6B & 3.21 & $0.446$ [$-0.084$, $1.027$] & $-0.0019$ [$-0.0055$, $0.0017$] \\
+ESCI & EmbeddingGemma 2 & 1.41 & $0.251$ [$-0.196$, $0.828$] & $-0.0014$ [$-0.0045$, $0.0015$] \\
+ & Harrier 0.6B & 1.73 & $0.045$ [$-0.415$, $0.521$] & $-0.0025$ [$-0.0059$, $0.0007$] \\
+\bottomrule
+\end{tabular*}
+\par\endgroup
+}

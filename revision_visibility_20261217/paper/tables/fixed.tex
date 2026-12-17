@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{2pt}
+\caption{Highest-grade query--product pairs at Top-20 under two fixed lexical rules. The first four counts partition all 21,299 WANDS or 4,434 ESCI pairs for each encoder. The last column counts pairs absent under both rules and every raw schedule, a subset of Neither.}
+\label{tab:fixed}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Dataset & Encoder & Ascending only & Descending only & Both & Neither & Absent in all nine \\
+\midrule
+WANDS & MiniLM & 593 & 603 & 1658 & 18445 & 17171 \\
+ & BGE & 409 & 444 & 2180 & 18266 & 17476 \\
+ & GTE & 465 & 446 & 2123 & 18265 & 17295 \\
+ & EmbeddingGemma 2 & 392 & 374 & 2590 & 17943 & 17191 \\
+ & Harrier & 284 & 284 & 2533 & 18198 & 17656 \\
+\midrule
+ESCI & MiniLM & 66 & 74 & 2714 & 1580 & 1546 \\
+ & BGE & 66 & 54 & 2945 & 1369 & 1324 \\
+ & GTE & 102 & 104 & 2847 & 1381 & 1295 \\
+ & EmbeddingGemma 2 & 32 & 48 & 3299 & 1055 & 1015 \\
+ & Harrier & 50 & 56 & 3166 & 1162 & 1130 \\
+\bottomrule
+\end{tabular*}
+\end{table*}

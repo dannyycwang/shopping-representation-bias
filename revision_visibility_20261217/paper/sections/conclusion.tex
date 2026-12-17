@@ -1,0 +1,8 @@
+\section{Discussion and Limitations}\label{sec:discussion}
+
+A shortlist can change in two ways that matter downstream. A relevant item available on only one side can reach the final list only on that side. A shared item can also lose a place when a new competitor outranks it. Fixed scores let us observe both patterns. They do not tell us how a reranker that reads reordered text would respond.
+
+The results concern five frozen retrievers, two offline catalogs and one fixed reranker. WANDS and ESCI differ in their judgments and retrieval pools. An unjudged product can still satisfy the query. The exploratory strata, repeated comparisons and missing scores limit generalization. Additional schedules reveal more crossings, so persistent omission is relative to the tested family. Actual exposure, user preferences, merchant outcomes and prevalence in large online systems require separate measurements.
+
+\section{Conclusion}\label{sec:conclusion}
+Two lists can agree on Recall for a query and disagree on which products the next stage can select. This happens most often in our data when the number of highest-grade judgments exceeds the shortlist size. Tracking IDs through a fixed reranker reveals both substitutions that survive and competition among shared candidates. A practical audit should report the cutoff, the denominator, and which products enter, leave or remain missing alongside Recall.
